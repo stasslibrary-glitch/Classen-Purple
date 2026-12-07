@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Classen Purple icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7A42B5"/>
+      <stop offset="55%" stop-color="#5A2D8A"/>
+      <stop offset="100%" stop-color="#3B185F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#E8C9FF" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#E8C9FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <circle cx="54" cy="46" r="54" fill="url(#glow)"/>
+  <circle cx="150" cy="158" r="42" fill="#D9B5F4" fill-opacity=".18"/>
+  <g transform="translate(96 103) scale(0.375) translate(-256 -256)">
+    <path d="M256 420c-10 0-20-4-28-11-48-43-90-80-124-116-49-52-72-95-72-141 0-70 52-124 120-124 39 0 74 17 104 50 30-33 65-50 104-50 68 0 120 54 120 124 0 46-23 89-72 141-34 36-76 73-124 116-8 7-18 11-28 11z" fill="#F3D9FF"/>
+    <path d="M256 392c-6 0-12-2-17-7-46-41-86-76-118-110-44-46-64-83-64-123 0-56 41-98 94-98 35 0 66 17 93 50l12 15 12-15c27-33 58-50 93-50 53 0 94 42 94 98 0 40-20 77-64 123-32 34-72 69-118 110-5 5-11 7-17 7z" fill="#FFFFFF" fill-opacity=".18"/>
+  </g>
+  <text x="96" y="165" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#F7EEFF">CP</text>
+</svg>

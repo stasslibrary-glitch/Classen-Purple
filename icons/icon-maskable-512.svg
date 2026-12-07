@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Classen Purple maskable icon">
+  <rect width="512" height="512" fill="#5A2D8A"/>
+  <circle cx="256" cy="256" r="220" fill="#6B35A3"/>
+  <g transform="translate(256 276) scale(0.86) translate(-256 -256)">
+    <path d="M256 420c-10 0-20-4-28-11-48-43-90-80-124-116-49-52-72-95-72-141 0-70 52-124 120-124 39 0 74 17 104 50 30-33 65-50 104-50 68 0 120 54 120 124 0 46-23 89-72 141-34 36-76 73-124 116-8 7-18 11-28 11z" fill="#F7EEFF"/>
+  </g>
+  <text x="256" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#F7EEFF">CP</text>
+</svg>

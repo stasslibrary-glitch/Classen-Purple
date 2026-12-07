@@ -15,6 +15,14 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/phone.css">
   <link rel="stylesheet" href="css/settings.css">
+  <link rel="manifest" href="manifest.webmanifest" id="appManifestLink">
+  <script src="js/app-icon.js"></script>
+  <meta name="theme-color" content="#5A2D8A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Classen Purple">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
 </head>
 <body class="has-phone-shell">
   <div class="phone-shell">
@@ -66,13 +74,39 @@
           </div>
         </div>
 
+        <section class="settings-app-icon" aria-labelledby="appIconTitle">
+          <div class="settings-app-icon-head">
+            <div>
+              <h3 id="appIconTitle">App icon</h3>
+              <p>Choose the icon for Classen Purple.</p>
+            </div>
+            <span id="appIconStatus" class="app-icon-status">Purple heart</span>
+          </div>
+          <div class="app-icon-grid" id="appIconGrid">
+            <button type="button" class="app-icon-option" data-app-icon="purple" aria-pressed="false">
+              <span class="app-icon-preview"><img src="icons/icon-192.png" alt="Purple heart icon"></span>
+              <span class="app-icon-name">Purple heart</span>
+            </button>
+            <button type="button" class="app-icon-option" data-app-icon="mum" aria-pressed="false">
+              <span class="app-icon-preview"><img src="icons/mum-192.png" alt="Mum icon"></span>
+              <span class="app-icon-name">Mum</span>
+            </button>
+          </div>
+          <p class="app-icon-note">The selected icon is used for the browser tab, app icon, and install. If you already installed the app, reinstall it after changing the icon.</p>
+          <button type="button" id="installAppBtn" class="settings-install-btn">Install app</button>
+        </section>
+
         <section class="settings-account">
           <span>💜</span>
           <div>
             <strong>Classen Purple</strong>
-            <small>Made for Baby &amp; Hubby</small>
+            <small>Our LIttle Baby</small>
           </div>
         </section>
+        <button type="button" id="logoutBtn" class="settings-logout-btn">
+          <span class="settings-logout-icon">↪</span>
+          <span>Log out</span>
+        </button>
       </div>
 
       <nav class="settings-navigation">
@@ -98,5 +132,6 @@
   <script type="module" src="js/theme.js"></script>
   <script type="module" src="js/settings.js"></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/pwa.js" defer></script>
 </body>
 </html>

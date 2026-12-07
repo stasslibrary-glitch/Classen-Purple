@@ -138,28 +138,28 @@ function getProfilePhoto(email) {
 
 function createAvatar(container, email, fallback = "💜") {
   if (!container) return;
-
+  const existingDot = container.querySelector("#onlineDot");
   container.innerHTML = "";
-  container.classList.add("profile-avatar");
-
+  if (existingDot) container.appendChild(existingDot);
   const photo = getProfilePhoto(email);
-
   if (!photo) {
-    container.textContent = fallback;
+    const label = document.createElement("span");
+    label.className = "chat-avatar-fallback";
+    label.textContent = fallback;
+    container.appendChild(label);
     return;
   }
-
   const img = document.createElement("img");
-
   img.src = photo;
   img.alt = "Profile picture";
   img.className = "chat-profile-photo";
-
   img.onerror = () => {
     img.remove();
-    container.textContent = fallback;
+    const label = document.createElement("span");
+    label.className = "chat-avatar-fallback";
+    label.textContent = fallback;
+    container.appendChild(label);
   };
-
   container.appendChild(img);
 }
 

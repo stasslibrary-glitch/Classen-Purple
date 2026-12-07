@@ -16,6 +16,13 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/phone.css">
   <link rel="stylesheet" href="css/home.css">
+  <script src="js/app-icon.js"></script>
+  <meta name="theme-color" content="#5A2D8A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Classen Purple">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
 </head>
 
 <body class="has-phone-shell">
@@ -75,6 +82,14 @@
 
       </section>
 
+      <section class="love-note-card" id="loveNoteCard" aria-live="polite">
+        <div class="love-note-icon">💌</div>
+        <div>
+          <h3>Little love note</h3>
+          <p id="loveNoteText">You are my favorite place to be.</p>
+          <button type="button" id="nextLoveNote">Another note</button>
+        </div>
+      </section>
       <!-- QUICK LINKS -->
       <div class="section-heading">
         <div>
@@ -167,5 +182,6 @@
   <script src="js/animations.js" defer></script>
 <script type="module" src="js/home.js"></script>
 
+  <script src="js/pwa.js" defer></script>
 </body>
 </html>

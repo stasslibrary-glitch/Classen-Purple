@@ -441,3 +441,226 @@
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.35);
   pointer-events: none;
 }
+.settings-logout-btn {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid rgba(198, 75, 112, .22);
+  border-radius: 14px;
+  background: rgba(198, 75, 112, .08);
+  color: #c64b70;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, background .2s ease, box-shadow .2s ease;
+}
+.settings-logout-btn:hover {
+  background: rgba(198, 75, 112, .14);
+  transform: translateY(-1px);
+}
+.settings-logout-btn:active { transform: scale(.98); }
+.settings-logout-btn:disabled { opacity: .7; cursor: not-allowed; }
+.settings-logout-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+/* App icon picker */
+.settings-app-icon {
+  margin-top: 12px;
+  padding: 16px 14px 14px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background:
+    radial-gradient(circle at top right, rgba(255,182,223,0.22), transparent 42%),
+    radial-gradient(circle at bottom left, rgba(190,160,255,0.18), transparent 45%),
+    linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.18);
+  position: relative;
+  overflow: hidden;
+}
+.settings-app-icon::before {
+  content: "✦";
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  pointer-events: none;
+}
+.settings-app-icon-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.settings-app-icon-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.settings-app-icon-head h3::before { content: "💜"; font-size: 14px; }
+.settings-app-icon-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted-text); line-height: 1.45; }
+.app-icon-status {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--text-color);
+  background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  white-space: nowrap;
+}
+.app-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.app-icon-option {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid rgba(255,255,255,0.14);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  color: var(--text-color);
+  border-radius: 22px;
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 150px;
+  position: relative;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+.app-icon-option:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+}
+.app-icon-option:active { transform: scale(0.98); }
+.app-icon-option::after {
+  content: "♡";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: all .2s ease;
+}
+.app-icon-option.selected {
+  border-color: color-mix(in srgb, var(--primary-color) 72%, white 18%);
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.16), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 18%, transparent), 0 14px 28px rgba(0,0,0,0.16);
+}
+.app-icon-option.selected::after {
+  content: "♥";
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 55%, #ff9ecf));
+  border-color: transparent;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  transform: scale(1.05);
+}
+.app-icon-preview {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  padding: 4px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08));
+  box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.22);
+  position: relative;
+}
+.app-icon-preview::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 27px;
+  background: linear-gradient(135deg, rgba(255,220,245,0.55), rgba(190,170,255,0.15), rgba(255,255,255,0.0));
+  z-index: 0;
+  pointer-events: none;
+}
+.app-icon-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 19px;
+  position: relative;
+  z-index: 1;
+  background: #2a1042;
+}
+.app-icon-option.selected .app-icon-preview {
+  transform: scale(1.03);
+}
+.app-icon-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+}
+.app-icon-name::after {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+.app-icon-option[data-app-icon="purple"] .app-icon-name::after { content: "our classic"; }
+.app-icon-option[data-app-icon="mum"] .app-icon-name::after { content: "sweet & special"; }
+.app-icon-note {
+  margin: 12px 2px 0;
+  padding: 10px 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted-text);
+  background: rgba(255,255,255,0.05);
+  border: 1px dashed rgba(255,255,255,0.14);
+  border-radius: 14px;
+}
+.settings-install-btn {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 48px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 82%, #ff9ed0), color-mix(in srgb, var(--primary-color) 55%, #6a3aa8));
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.16);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.settings-install-btn::before { content: "📲"; font-size: 15px; }
+.settings-install-btn:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 14px 26px rgba(0,0,0,0.2); }
+.settings-install-btn:active { transform: scale(0.98); }
+.settings-install-btn:disabled { opacity: .75; cursor: not-allowed; transform: none; }
+.settings-install-btn.is-installed::before { content: "💜"; }
+@media (max-width: 360px) { .app-icon-grid { grid-template-columns: 1fr; } .app-icon-option { min-height: 136px; } }
