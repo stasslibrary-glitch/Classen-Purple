@@ -663,4 +663,20 @@
 .settings-install-btn:active { transform: scale(0.98); }
 .settings-install-btn:disabled { opacity: .75; cursor: not-allowed; transform: none; }
 .settings-install-btn.is-installed::before { content: "💜"; }
+.app-icon-action-note {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-color);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.app-icon-action-note.show { display: block; }
+.app-icon-action-note[data-kind="ok"] {
+  background: rgba(130, 255, 190, 0.10);
+  border-color: rgba(130, 255, 190, 0.22);
+}
 @media (max-width: 360px) { .app-icon-grid { grid-template-columns: 1fr; } .app-icon-option { min-height: 136px; } }

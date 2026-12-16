@@ -706,3 +706,53 @@
   --decoration-type: sparkles;
   --theme-gradient: linear-gradient(135deg, #8A7050, #E0D0B8);
 }
+
+:root[data-theme="christmas-magic"] {
+  --primary: #D84BFF;
+  --primary-dark: #A12DCC;
+  --primary-light: #F08CFF;
+  --primary-rgb: 216,75,255;
+  --accent: #F2C46D;
+  --accent-soft: #FBF0D6;
+  --background: #FBF7F2;
+  --bg-gradient:
+    radial-gradient(ellipse at 15% 0%, rgba(242,196,109,.26), transparent 42%),
+    radial-gradient(ellipse at 85% 10%, rgba(214,69,69,.12), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(31,122,69,.12), transparent 45%),
+    radial-gradient(ellipse at 50% 20%, rgba(216,75,255,.12), transparent 48%),
+    linear-gradient(180deg, #FFFDF9 0%, #F7F1E8 100%);
+  --surface: rgba(255,255,255,.78);
+  --surface-solid: #FFFFFF;
+  --surface-soft: rgba(246,236,250,.74);
+  --text: #2C241D;
+  --text-soft: #4A3D31;
+  --muted: #7C6C5B;
+  --border: rgba(161,45,204,.14);
+  --border-strong: rgba(161,45,204,.30);
+  --danger: #c93b4f;
+  --success: #2f8a57;
+  --shadow: 0 10px 32px rgba(72, 35, 20, .10);
+  --shadow-hover: 0 16px 42px rgba(161,45,204,.20);
+  --glow: 0 0 30px rgba(216,75,255,.34);
+  --glass-bg: rgba(255,255,255,.62);
+  --glass-border: rgba(250,236,255,.80);
+  --glass-blur: 16px;
+  --header-bg:
+    linear-gradient(135deg, rgba(122, 40, 180, .96) 0%, rgba(186, 56, 150, .94) 28%, rgba(214,69,69,.94) 62%, rgba(31,122,69,.95) 100%);
+  --header-text: #FFF9F2;
+  --nav-bg: rgba(255,252,247,.84);
+  --nav-active: #D84BFF;
+  --input-bg: rgba(255,255,255,.84);
+  --input-border: rgba(161,45,204,.22);
+  --card-bg: rgba(255,255,255,.74);
+  --btn-bg: linear-gradient(135deg, #B13AE8, #E05AB8);
+  --btn-text: #FFFFFF;
+  --overlay: rgba(44,36,29,.30);
+  --scrollbar-thumb: rgba(216,75,255,.35);
+  --scrollbar-track: rgba(161,45,204,.08);
+  --fx-color-1: rgba(255,255,255,.92);
+  --fx-color-2: rgba(242,196,109,.85);
+  --fx-color-3: rgba(236,170,255,.78);
+  --decoration-type: snow;
+  --theme-gradient: linear-gradient(135deg, #8F2FD0, #D64545, #1F7A45);
+}

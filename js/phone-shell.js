@@ -3,7 +3,7 @@ const navigation = [
     { id: "home", label: "Home", icon: "🏠", url: "home.html" },
     { id: "chat", label: "Chat", icon: "💬", url: "chat.html" },
     { id: "calendar", label: "Calendar", icon: "🗓️", url: "calendar.html" },
-    { id: "games", label: "Games", icon: "🎮", url: "games.html" },
+    { id: "future", label: "Future", icon: "🎯", url: "our-future.html" },
     { id: "gallery", label: "Gallery", icon: "🖼️", url: "gallery.html" }
 ];
 

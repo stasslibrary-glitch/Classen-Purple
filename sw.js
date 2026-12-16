@@ -1,5 +1,5 @@
-﻿/* Classen Purple service worker */
-const CACHE_NAME = "classen-purple-v5";
+/* Classen Purple service worker */
+const CACHE_NAME = "classen-purple-v24";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,9 +8,9 @@ const APP_SHELL = [
   "./gallery.html",
   "./calendar.html",
   "./todo.html",
-  "./games.html",
   "./song.html",
   "./settings.html",
+  "./our-future.html",
   "./manifest.webmanifest",
   "./manifest-mum.webmanifest",
   "./css/global.css",
@@ -24,12 +24,13 @@ const APP_SHELL = [
   "./css/settings.css",
   "./css/calendar.css",
   "./css/todo.css",
-  "./css/games.css",
-  "./css/game-pages.css",
   "./css/song.css",
+  "./css/our-future.css",
   "./js/firebase.js",
   "./js/theme.js",
   "./js/animations.js",
+  "./css/theme-effects.css",
+  "./js/theme-canvas.js",
   "./js/app-icon.js",
   "./js/auth.js",
   "./js/auth-guard.js",
@@ -37,15 +38,14 @@ const APP_SHELL = [
   "./js/home.js",
   "./js/chat.js",
   "./js/presence.js",
+  "./js/settings-icon.js",
   "./js/settings.js",
   "./js/gallery.js",
   "./js/calendar.js",
   "./js/todo.js",
-  "./js/games.js",
-  "./js/game-pages.js",
-  "./js/game-session.js",
   "./js/song.js",
   "./js/phone-shell.js",
+  "./js/our-future.js",
   "./js/pwa.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -98,8 +98,8 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    // Network-first for manifests and app-icon script so icon selection updates propagate.
-    const isIconControl = url.pathname.endsWith("/js/app-icon.js") || url.pathname.endsWith(".webmanifest");
+    // Network-first for manifests, icon script, and Our Future module so updates propagate.
+    const isIconControl = url.pathname.endsWith("/js/app-icon.js") || url.pathname.endsWith(".webmanifest") || url.pathname.endsWith("/js/our-future.js") || url.pathname.endsWith("/css/our-future.css") || url.pathname.endsWith("/our-future.html");
     if (isIconControl) {
       event.respondWith(
         fetch(req).then((res) => {
@@ -120,3 +120,10 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
+
+
+
+
+
+
+

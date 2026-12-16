@@ -108,6 +108,146 @@ function updateCounter() {
 
   document.getElementById("relationshipDays").textContent =
     days.toLocaleString();
+
+  updateAnniversaryCounter(current);
+}
+
+function updateAnniversaryCounter(currentDate) {
+  const target = new Date(2027, 0, 11); // 11 Jan 2027 (200 days from 26 Jun 2026 = 199-day offset)
+  const current = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+    currentDate.getDate()
+  );
+  const diff = Math.floor((target - current) / 86400000);
+  const valueEl = document.getElementById("daysToAnniversary");
+  const labelEl = document.getElementById("daysToAnniversaryLabel");
+  const wrap = document.getElementById("anniversaryCounter");
+  if (!valueEl || !labelEl) return;
+
+  if (diff > 0) {
+    valueEl.textContent = diff.toLocaleString();
+    labelEl.textContent = diff === 1 ? "day to go" : "days to go";
+    wrap?.classList.remove("is-today", "is-past");
+  } else if (diff === 0) {
+    valueEl.textContent = "0";
+    labelEl.textContent = "it's today 🎉";
+    wrap?.classList.add("is-today");
+    wrap?.classList.remove("is-past");
+  } else {
+    valueEl.textContent = Math.abs(diff).toLocaleString();
+    labelEl.textContent = Math.abs(diff) === 1 ? "day since" : "days since";
+    wrap?.classList.add("is-past");
+    wrap?.classList.remove("is-today");
+  }
+}
+
+function ordinalDay(day) {
+  const mod100 = day % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${day}th`;
+  switch (day % 10) {
+    case 1: return `${day}st`;
+    case 2: return `${day}nd`;
+    case 3: return `${day}rd`;
+    default: return `${day}th`;
+  }
+}
+
+function formatDisplayDate(date) {
+  const d = date instanceof Date ? date : new Date(date);
+  const month = d.toLocaleDateString("en-GB", { month: "long" });
+  return `${ordinalDay(d.getDate())} ${month}, ${d.getFullYear()}`;
+}
+
+function sameLocalDay(a, b) {
+  return a.getFullYear() === b.getFullYear()
+    && a.getMonth() === b.getMonth()
+    && a.getDate() === b.getDate();
+}
+
+let dateTicker = null;
+let dateMidnightTimer = null;
+let lastRenderedDateKey = "";
+
+function animateDateTo(el, targetDate) {
+  const target = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finalText = formatDisplayDate(target);
+
+  if (dateTicker) {
+    clearInterval(dateTicker);
+    dateTicker = null;
+  }
+
+  if (prefersReduced) {
+    el.textContent = finalText;
+    el.classList.remove("is-rolling");
+    return;
+  }
+
+  // Speed up from the start of the year to today's date.
+  const start = new Date(target.getFullYear(), 0, 1);
+  const totalDays = Math.max(1, Math.round((target - start) / 86400000));
+  const duration = 1800;
+  const startTime = performance.now();
+  el.classList.add("is-rolling");
+  el.textContent = formatDisplayDate(start);
+
+  dateTicker = setInterval(() => {
+    const elapsed = performance.now() - startTime;
+    const t = Math.min(1, elapsed / duration);
+    // Ease-in: starts slow, speeds up toward the current date.
+    const eased = t * t * t;
+    const dayOffset = Math.min(totalDays, Math.floor(totalDays * eased));
+    const current = new Date(start.getFullYear(), 0, 1 + dayOffset);
+    if (current > target) current.setTime(target.getTime());
+    el.textContent = formatDisplayDate(current);
+
+    if (t >= 1) {
+      clearInterval(dateTicker);
+      dateTicker = null;
+      el.textContent = finalText;
+      el.classList.remove("is-rolling");
+      el.classList.remove("is-pop");
+      void el.offsetWidth; // restart pop animation
+      el.classList.add("is-pop");
+    }
+  }, 24);
+}
+
+function scheduleDateRefresh() {
+  if (dateMidnightTimer) {
+    clearTimeout(dateMidnightTimer);
+    dateMidnightTimer = null;
+  }
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+  const ms = Math.max(1000, nextMidnight.getTime() - now.getTime());
+  dateMidnightTimer = setTimeout(() => {
+    updateTodayDate({ animate: false });
+    updateCounter();
+    scheduleDateRefresh();
+  }, ms);
+}
+
+function updateTodayDate(options = {}) {
+  const el = document.getElementById("todayDate");
+  if (!el) return;
+  const now = new Date();
+  const key = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  if (key === lastRenderedDateKey && !options.force) return;
+  lastRenderedDateKey = key;
+
+  const shouldAnimate = options.animate !== false && !el.dataset.animated;
+  if (shouldAnimate) {
+    el.dataset.animated = "1";
+    animateDateTo(el, now);
+  } else {
+    if (dateTicker) { clearInterval(dateTicker); dateTicker = null; }
+    el.classList.remove("is-rolling");
+    el.textContent = formatDisplayDate(now);
+  }
+  scheduleDateRefresh();
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -145,6 +285,7 @@ onAuthStateChanged(auth, async (user) => {
   }
 
   updateCounter();
+  updateTodayDate();
   startUnreadChatListener(user);
   initLoveNote();
   initHomeDelight();

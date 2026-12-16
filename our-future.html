@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#54257f">
+  <title>Our Future | Classen Purple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/theme-effects.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/our-future.css">
+  <link rel="manifest" href="manifest.webmanifest" id="appManifestLink">
+  <script src="js/app-icon.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Classen Purple">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+</head>
+<body class="has-phone-shell">
+  <div class="phone-shell">
+    <div class="phone-top">
+      <div class="phone-speaker"></div>
+      <div class="phone-camera"></div>
+    </div>
+    <main class="phone-screen our-future-screen">
+      <header class="of-header">
+        <a href="home.html" class="page-back-btn" aria-label="Back home">‹</a>
+        <div class="of-header-copy">
+          <p class="of-eyebrow">TWO HEARTS • ONE VISION • ONE FUTURE</p>
+          <h1>Our Future <span class="of-heart">💜</span></h1>
+          <p class="of-tagline">Building tomorrow, together.</p>
+        </div>
+        <a href="settings.html" class="page-settings-btn" aria-label="Settings">⚙</a>
+      </header>
+
+      <div class="of-hero-stats" id="ofHeroStats">
+        <div class="of-stat"><strong id="statGoals">0</strong><span>Goals</span></div>
+        <div class="of-stat"><strong id="statSaved">UGX 0</strong><span>Saved</span></div>
+        <div class="of-stat"><strong id="statDreams">0</strong><span>Dreams</span></div>
+        <div class="of-stat"><strong id="statTasks">0</strong><span>Open tasks</span></div>
+      </div>
+
+      <nav class="of-tabs" id="ofTabs" aria-label="Our Future sections">
+        <button class="of-tab active" data-tab="goals"><span class="of-tab-icon">🎯</span><span>Goals</span></button>
+        <button class="of-tab" data-tab="finance"><span class="of-tab-icon">💰</span><span>Finance</span></button>
+        <button class="of-tab" data-tab="dreams"><span class="of-tab-icon">🌙</span><span>Dreams</span></button>
+        <button class="of-tab" data-tab="discussions"><span class="of-tab-icon">💬</span><span>Talks</span></button>
+        <button class="of-tab" data-tab="plans"><span class="of-tab-icon">✅</span><span>Plans</span></button>
+        <button class="of-tab" data-tab="timeline"><span class="of-tab-icon">🗓️</span><span>Timeline</span></button>
+        <button class="of-tab" data-tab="letters"><span class="of-tab-icon">💌</span><span>Letters</span></button>
+      </nav>
+
+      <div class="of-content">
+        <div id="ofNotice" class="of-notice hidden" role="status"></div>
+
+        <!-- GOALS -->
+        <section class="of-panel active" id="panel-goals">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">SHARED VISION</p>
+              <h2>Our Goals</h2>
+              <p class="of-panel-sub">Dream it, plan it, build it together.</p>
+            </div>
+            <button class="of-btn-primary" id="btnAddGoal">+ Add goal</button>
+          </div>
+          <div class="of-filters">
+            <select id="goalFilterStatus" class="of-select">
+              <option value="all">All statuses</option>
+              <option value="in_progress">In progress</option>
+              <option value="completed">Completed</option>
+              <option value="paused">Paused</option>
+            </select>
+            <select id="goalFilterCategory" class="of-select">
+              <option value="all">All categories</option>
+              <option>Financial Freedom</option>
+              <option>Business & Investments</option>
+              <option>Dream Home</option>
+              <option>Education & Career</option>
+              <option>Family & Marriage</option>
+              <option>Travel & Lifestyle</option>
+              <option>Personal Development</option>
+              <option>Other Dreams</option>
+            </select>
+          </div>
+          <div id="goalsList" class="of-list">
+            <div class="of-loading">Loading goals...</div>
+          </div>
+        </section>
+
+        <!-- FINANCE -->
+        <section class="of-panel" id="panel-finance">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">BUILDING WEALTH TOGETHER</p>
+              <h2>Our Financial Future</h2>
+              <p class="of-panel-sub">Plan clearly. Save intentionally. Celebrate progress.</p>
+            </div>
+          </div>
+
+          <div class="of-finance-summary">
+            <div class="of-fin-card">
+              <span class="of-fin-label">Baby contributed</span>
+              <strong id="finBabyTotal">UGX 0</strong>
+            </div>
+            <div class="of-fin-card">
+              <span class="of-fin-label">Hubby contributed</span>
+              <strong id="finHubbyTotal">UGX 0</strong>
+            </div>
+            <div class="of-fin-card of-fin-card-wide">
+              <span class="of-fin-label">Actual total saved</span>
+              <strong id="finActualTotal">UGX 0</strong>
+              <div class="of-progress"><div class="of-progress-bar" id="finOverallBar" style="width:0%"></div></div>
+              <small id="finOverallMeta" class="of-muted">No savings target yet</small>
+            </div>
+          </div>
+
+          <div class="of-subsection">
+            <div class="of-subhead">
+              <h3>Savings & money plans</h3>
+              <button class="of-btn-secondary" id="btnAddPlan">+ Add plan</button>
+            </div>
+            <div id="plansList" class="of-list"></div>
+          </div>
+
+          <div class="of-subsection">
+            <div class="of-subhead">
+              <h3>Actual contributions</h3>
+              <button class="of-btn-secondary" id="btnAddContribution">+ Add contribution</button>
+            </div>
+            <p class="of-muted of-note">Contributions are real money saved/added. Plans are targets, not money.</p>
+            <div id="contributionsList" class="of-list"></div>
+          </div>
+        </section>
+
+        <!-- DREAMS -->
+        <section class="of-panel" id="panel-dreams">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">THE LIFE WE SEE</p>
+              <h2>Our Dream Life</h2>
+              <p class="of-panel-sub">A shared vision board for everything we're building toward.</p>
+            </div>
+            <button class="of-btn-primary" id="btnAddDream">+ Add dream</button>
+          </div>
+          <div class="of-filters">
+            <select id="dreamFilterCategory" class="of-select">
+              <option value="all">All categories</option>
+              <option>Dream Home</option>
+              <option>Business Idea</option>
+              <option>Travel Destination</option>
+              <option>Lifestyle</option>
+              <option>Family</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div id="dreamsList" class="of-dream-grid">
+            <div class="of-loading">Loading dreams...</div>
+          </div>
+        </section>
+
+        <!-- DISCUSSIONS -->
+        <section class="of-panel" id="panel-discussions">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">LET'S TALK ABOUT IT</p>
+              <h2>Future Discussions</h2>
+              <p class="of-panel-sub">Decide together, kindly and clearly.</p>
+            </div>
+            <button class="of-btn-primary" id="btnAddDiscussion">+ New discussion</button>
+          </div>
+          <div id="discussionsList" class="of-list">
+            <div class="of-loading">Loading discussions...</div>
+          </div>
+        </section>
+
+        <!-- ACTION PLANS / TASKS -->
+        <section class="of-panel" id="panel-plans">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">SMALL STEPS, BIG FUTURE</p>
+              <h2>Action Plans</h2>
+              <p class="of-panel-sub">Turn dreams into steps we can actually do.</p>
+            </div>
+            <button class="of-btn-primary" id="btnAddTask">+ Add task</button>
+          </div>
+          <div class="of-filters">
+            <select id="taskFilterStatus" class="of-select">
+              <option value="open">Open tasks</option>
+              <option value="all">All tasks</option>
+              <option value="completed">Completed</option>
+              <option value="overdue">Overdue</option>
+            </select>
+          </div>
+          <div id="tasksList" class="of-list">
+            <div class="of-loading">Loading tasks...</div>
+          </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="of-panel" id="panel-timeline">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">OUR JOURNEY</p>
+              <h2>Our Timeline</h2>
+              <p class="of-panel-sub">Every step forward is part of our story.</p>
+            </div>
+          </div>
+          <div id="timelineList" class="of-timeline">
+            <div class="of-loading">Loading timeline...</div>
+          </div>
+        </section>
+
+        <!-- LETTERS -->
+        <section class="of-panel" id="panel-letters">
+          <div class="of-panel-head">
+            <div>
+              <p class="of-panel-eyebrow">WORDS FOR LATER</p>
+              <h2>Letters to Our Future Selves</h2>
+              <p class="of-panel-sub">A message today, a gift for tomorrow.</p>
+            </div>
+            <button class="of-btn-primary" id="btnAddLetter">+ Write letter</button>
+          </div>
+          <div id="lettersList" class="of-list">
+            <div class="of-loading">Loading letters...</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="of-footer-note">∞ Dreams, goals, and everything we want to achieve.</div>
+    </main>
+  </div>
+
+  <!-- Generic modal -->
+  <div class="of-modal hidden" id="ofModal" aria-hidden="true">
+    <div class="of-modal-card" role="dialog" aria-modal="true" aria-labelledby="ofModalTitle">
+      <div class="of-modal-head">
+        <h3 id="ofModalTitle">Modal</h3>
+        <button type="button" class="of-modal-close" id="ofModalClose" aria-label="Close">×</button>
+      </div>
+      <div class="of-modal-body" id="ofModalBody"></div>
+      <div class="of-modal-actions" id="ofModalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    // Fallback tab switching (works even if module fails to load, e.g. file://)
+    (function () {
+      function activate(tab) {
+        document.querySelectorAll(".of-tab").forEach(function (btn) {
+          var on = btn.dataset.tab === tab;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.querySelectorAll(".of-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "panel-" + tab);
+        });
+      }
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".of-tab[data-tab]");
+        if (!btn) return;
+        activate(btn.dataset.tab);
+      });
+      // If opened as file://, module scripts won't load — show a clear hint.
+      if (location.protocol === "file:") {
+        window.addEventListener("DOMContentLoaded", function () {
+          var n = document.getElementById("ofNotice");
+          if (n) { n.textContent = "Open this page via a local server (http://localhost) so Our Future can load and sync."; n.className = "of-notice info"; }
+        });
+      }
+    })();
+  </script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/our-future.js"></script>
+  <script src="js/theme-canvas.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+</body>
+</html>

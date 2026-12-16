@@ -49,7 +49,7 @@ export async function ensureUserProfile(user) {
     const existing = await getDoc(userRef);
     if (!existing.exists()) {
         payload.createdAt = serverTimestamp();
-        payload.theme = "lavender-dream";
+        payload.theme = "purple";
     }
 
     await setDoc(userRef, payload, { merge: true });

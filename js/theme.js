@@ -4,38 +4,49 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const THEME_KEY = "classenPurpleTheme";
-const DEFAULT_THEME = "lavender-dream";
+const DEFAULT_THEME = "purple";
 const themeRef = doc(db, "appSettings", "globalTheme");
 
 export const THEMES = {
-  "lavender-dream":    { name: "Lavender Dream",    description: "Soft lavender, pink glow and dreamy hearts",       decoration: "hearts",     start: "#5A3D82", end: "#E8B4D8", preview: ["#5A3D82","#8B6FB0","#B89FD4","#E8B4D8"] },
-  "midnight-love":     { name: "Midnight Love",     description: "Dark plum, glowing purple and starlit elegance",   decoration: "sparkles",   start: "#1A0F2E", end: "#9B7FC4", preview: ["#1A0F2E","#4A2C6E","#6B4F96","#C4A8E0"] },
-  "blush-romance":     { name: "Blush Romance",     description: "Blush pink, rose warmth and romantic softness",    decoration: "hearts",     start: "#A85570", end: "#F5C6D6", preview: ["#A85570","#D4849A","#F0A8BE","#F5C6D6"] },
-  "royal-gold":        { name: "Royal Gold",        description: "Black luxury with champagne gold shimmer",         decoration: "sparkles",   start: "#0D0D0D", end: "#E8C96A", preview: ["#0D0D0D","#8B6914","#C9A84C","#E8C96A"] },
-  "butterfly-bliss":   { name: "Butterfly Bliss",   description: "Pastel purple and pink with fluttering calm",      decoration: "butterflies",start: "#6E5F9A", end: "#F0B8D0", preview: ["#6E5F9A","#9B8EC4","#C8BEE0","#F0B8D0"] },
-  "neon-galaxy":       { name: "Neon Galaxy",       description: "Dark cosmos, neon pink and electric purple",       decoration: "stars",      start: "#080312", end: "#FF4DB8", preview: ["#080312","#8A20A8","#C44FE0","#FF4DB8"] },
-  "teddy-bear":        { name: "Teddy Bear",        description: "Warm beige, caramel comfort and cozy charm",       decoration: "hearts",     start: "#7A5A3A", end: "#D4B896", preview: ["#7A5A3A","#A07A5A","#C9A07A","#D4B896"] },
-  "cloud-nine":        { name: "Cloud Nine",        description: "Sky blue, white clouds and peaceful air",          decoration: "clouds",     start: "#3A86C8", end: "#B8E0FF", preview: ["#3A86C8","#6AAFE6","#A8D4F5","#B8E0FF"] },
-  "kawaii-paradise":   { name: "Kawaii Paradise",   description: "Pastel pink, lilac and playful cuteness",          decoration: "sparkles",   start: "#C85A90", end: "#C4A0E8", preview: ["#C85A90","#E88AB8","#F5B0D0","#C4A0E8"] },
-  "cosmic-love":       { name: "Cosmic Love",       description: "Deep space purple, galaxy glow and stars",         decoration: "stars",      start: "#140C28", end: "#C4A0F5", preview: ["#140C28","#3A1A6A","#6840B8","#C4A0F5"] },
-  "coquette-dream":    { name: "Coquette Dream",    description: "Soft pink, ribbons, bows and romantic elegance",   decoration: "ribbons",    start: "#B05078", end: "#F5C0D0", preview: ["#B05078","#D4789A","#F0A0BE","#F5C0D0"] },
-  "ocean-breeze":      { name: "Ocean Breeze",      description: "Turquoise, aqua flow and calming sea tones",       decoration: "bubbles",    start: "#1E7A74", end: "#7DD4CE", preview: ["#1E7A74","#3AA8A0","#70CCC5","#7DD4CE"] },
-  "cherry-blossom":    { name: "Cherry Blossom",    description: "Cherry red, burgundy and falling petals",          decoration: "petals",     start: "#8A2840", end: "#F4B0BC", preview: ["#8A2840","#C45068","#E88898","#F4B0BC"] },
-  "peach-paradise":    { name: "Peach Paradise",    description: "Warm peach, coral and sunset softness",            decoration: "flowers",    start: "#C86848", end: "#FFD0B8", preview: ["#C86848","#E89070","#F5B898","#FFD0B8"] },
-  "sage-garden":       { name: "Sage Garden",       description: "Sage green, natural cream and botanical calm",     decoration: "leaves",     start: "#567856", end: "#B8D4B0", preview: ["#567856","#7A9A7A","#A5C0A5","#B8D4B0"] },
-  "vanilla-cream":     { name: "Vanilla Cream",     description: "Warm ivory, beige and minimalist luxury",          decoration: "sparkles",   start: "#8A7050", end: "#E0D0B8", preview: ["#8A7050","#B09878","#D4C0A0","#E0D0B8"] }
+  "xmas":            { name: "Xmas",            description: "Deep festive green, gold, and 3D snow layers",      decoration: "snow",      start: "#0f4d2e", end: "#d4af37", preview: ["#0f4d2e","#1e7a45","#d4af37","#f6e7b2"] },
+  "happy-new-year":  { name: "Happy New Year",  description: "Midnight celebration with fireworks and gold sparkles", decoration: "fireworks", start: "#0b1026", end: "#f5c451", preview: ["#0b1026","#1a2a5a","#f5c451","#ff6fb1"] },
+  "year-2027":       { name: "2027",            description: "Futuristic neon countdown glow for 2027",           decoration: "confetti",  start: "#12062a", end: "#00e5ff", preview: ["#12062a","#6d28d9","#00e5ff","#ffd166"] },
+  "purple":          { name: "Purple",          description: "Royal purple glass with floating bokeh orbs",       decoration: "orbs",      start: "#3b1366", end: "#b388ff", preview: ["#2a0f4a","#6b35b8","#b388ff","#eadbff"] },
+  "red":             { name: "Red",             description: "Crimson neon with rising ember particles",          decoration: "embers",    start: "#2a0b0f", end: "#ff3b4e", preview: ["#1a0a0c","#7a101a","#ff3b4e","#ff8a95"] },
+  "purple-sky":      { name: "Purple Sky",      description: "Midnight purple sky with twinkling shooting stars", decoration: "stars",     start: "#120826", end: "#8b5cf6", preview: ["#120826","#2e1065","#6d28d9","#c4b5fd"] },
+  "water":           { name: "Water (Rain)",    description: "Deep ocean glass with rain and ripples",            decoration: "rain",      start: "#06283d", end: "#4fc3f7", preview: ["#041c2c","#0b4f6c","#2aa7d8","#bdefff"] },
+  "cyberpunk-grid":  { name: "Cyberpunk 3D Grid", description: "Neon pink/cyan synthwave grid horizon",           decoration: "cyberpunk", start: "#090014", end: "#ff2bd6", preview: ["#090014","#2d0a4e","#ff2bd6","#00f5ff"] },
+  "floating-cubes":  { name: "3D Floating Cubes", description: "Modern slate with rotating 3D cubes",            decoration: "cubes",     start: "#1e293b", end: "#94a3b8", preview: ["#0f172a","#334155","#64748b","#cbd5e1"] },
+  "aurora":          { name: "Northern Lights", description: "Emerald/teal aurora waves in deep night",           decoration: "aurora",    start: "#04251d", end: "#34d399", preview: ["#031a14","#0f6a58","#34d399","#a7f3d0"] }
 };
 
-// Backward compatibility for old theme IDs
+// Backward compatibility for removed/old theme IDs
 const LEGACY_MAP = {
-  "pure-gold": "royal-gold",
-  "glassy": "lavender-dream",
-  "royal-purple": "lavender-dream",
-  "royal-red": "cherry-blossom",
-  "sky-blue": "cloud-nine",
-  "midnight": "midnight-love",
-  "emerald": "sage-garden",
-  "rose-blush": "blush-romance"
+  "lavender-dream": "purple",
+  "midnight-love": "purple-sky",
+  "blush-romance": "red",
+  "royal-gold": "happy-new-year",
+  "butterfly-bliss": "purple",
+  "neon-galaxy": "cyberpunk-grid",
+  "teddy-bear": "floating-cubes",
+  "cloud-nine": "water",
+  "kawaii-paradise": "purple",
+  "cosmic-love": "purple-sky",
+  "coquette-dream": "purple",
+  "ocean-breeze": "water",
+  "cherry-blossom": "red",
+  "peach-paradise": "happy-new-year",
+  "sage-garden": "aurora",
+  "vanilla-cream": "floating-cubes",
+  "christmas-magic": "xmas",
+  "pure-gold": "happy-new-year",
+  "glassy": "purple",
+  "royal-purple": "purple",
+  "royal-red": "red",
+  "sky-blue": "water",
+  "midnight": "purple-sky",
+  "emerald": "aurora",
+  "rose-blush": "red"
 };
 
 function normalizeThemeId(id) {
@@ -62,6 +73,21 @@ export function applyTheme(themeId, opts = {}) {
   // Also set legacy-ish vars some pages may read
   root.style.setProperty("--theme-start", theme.start);
   root.style.setProperty("--theme-end", theme.end);
+
+  // Requested global custom properties
+  const bg = getComputedStyle(root).getPropertyValue("--background").trim() || theme.start;
+  const card = getComputedStyle(root).getPropertyValue("--card-bg").trim() || getComputedStyle(root).getPropertyValue("--surface").trim();
+  const accent = getComputedStyle(root).getPropertyValue("--primary").trim() || theme.end;
+  const text = getComputedStyle(root).getPropertyValue("--text").trim();
+  root.style.setProperty("--bg-color", bg);
+  root.style.setProperty("--card-bg", card);
+  root.style.setProperty("--card-bg-color", card);
+  root.style.setProperty("--accent-color", accent);
+  root.style.setProperty("--text-color", text);
+  root.style.setProperty("--text-color-main", text);
+  if (window.CPThemeCanvas && typeof window.CPThemeCanvas.setTheme === "function") {
+    window.CPThemeCanvas.setTheme(id, theme.decoration || "hearts");
+  }
 
   localStorage.setItem(THEME_KEY, id);
 
@@ -108,6 +134,62 @@ export async function saveTheme(themeId) {
 }
 
 startThemeSync();
+
+/* =========================================
+   3D TILT HOVER (cards/containers)
+========================================= */
+(function initTilt() {
+  if (window.__cpTiltInit) return;
+  window.__cpTiltInit = true;
+  const reduce = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = () => window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  const selector = [
+    ".home-card",".love-counter",".love-note-card",".game-card",".featured-game",
+    ".theme-option",".calendar-card",".event-card",".upcoming-card",".todo-card",".task-card",
+    ".song-card",".gallery-card",".photo-card",".memory-card",".quiz-card",".question-card",
+    ".settings-card",".profile-card",".app-icon-option",".modal-card",".cp-confirm-dialog",".cp-prompt-dialog",
+    ".chat-message",".message-bubble",".panel",".card",
+    ".game-panel",".daily-card",".player-card",".gallery-upload-card",".recent-item",".playlist-item",
+    ".event-form-card",".todo-item",".counter-card",".settings-intro",".login-card"
+  ].join(",");
+
+  function bind(el) {
+    if (!el || el.__cpTiltBound) return;
+    el.__cpTiltBound = true;
+    el.classList.add("cp-tilt-card");
+    let rect = null;
+    const onEnter = () => { if (reduce()) return; rect = el.getBoundingClientRect(); el.classList.add("cp-tilt-active"); };
+    const onMove = (e) => {
+      if (reduce() || !fine()) return;
+      if (!rect) rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const ry = (x - 0.5) * 8;
+      const rx = (0.5 - y) * 8;
+      el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+    };
+    const onLeave = () => {
+      rect = null;
+      el.classList.remove("cp-tilt-active");
+      el.style.transform = "";
+    };
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+  }
+
+  function scan(root=document) {
+    root.querySelectorAll(selector).forEach(bind);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => scan());
+  else scan();
+  new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches?.(selector)) bind(n); scan(n); } });
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
 
 /* =========================================
    CONFIRMATION DIALOG

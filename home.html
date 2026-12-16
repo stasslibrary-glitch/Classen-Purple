@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/theme-effects.css">
   <link rel="stylesheet" href="css/phone.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="manifest" href="manifest.webmanifest" id="appManifestLink">
   <script src="js/app-icon.js"></script>
   <meta name="theme-color" content="#5A2D8A">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,6 +54,10 @@
         <div class="welcome-label">WELCOME TO OUR WORLD</div>
         <h1>Hello, <span id="userName">Love</span></h1>
         <p>Just you, me and our little story.</p>
+        <div class="today-date-wrap">
+          <span class="today-date-label">TODAY</span>
+          <p id="todayDate" class="today-date">16th December, 2026</p>
+        </div>
       </div>
 
       <div class="header-decoration">♡</div>
@@ -74,6 +80,17 @@
           <span>DAYS TOGETHER</span>
         </div>
 
+        <div class="counter-anniversary" id="anniversaryCounter" aria-live="polite">
+          <div class="counter-anniversary-top">
+            <span class="counter-anniversary-label">200 DAYS ANNIVERSARY</span>
+            <span class="counter-anniversary-date">11th Jan, 2027</span>
+          </div>
+          <div class="counter-anniversary-main">
+            <strong id="daysToAnniversary">0</strong>
+            <span id="daysToAnniversaryLabel">days to go</span>
+          </div>
+        </div>
+
         <div class="counter-bottom">
           <span>Baby ❤️</span>
           <span class="counter-line">──── ♥ ────</span>
@@ -82,7 +99,7 @@
 
       </section>
 
-      <section class="love-note-card" id="loveNoteCard" aria-live="polite">
+                  <section class="love-note-card" id="loveNoteCard" aria-live="polite">
         <div class="love-note-icon">💌</div>
         <div>
           <h3>Little love note</h3>
@@ -119,10 +136,19 @@
           <small>Our plans</small>
         </a>
 
-        <a href="games.html" class="home-card">
-          <div class="card-icon icon-orange">🎮</div>
-          <span>Games</span>
-          <small>Let's have fun</small>
+                <a href="our-future.html" class="home-card home-card-future">
+          <div class="card-icon icon-future" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 21s-6.5-4.35-9.2-7.74C.84 10.83 1.3 7.7 3.34 5.66A5.33 5.33 0 0 1 12 6.24a5.33 5.33 0 0 1 8.66-.58c2.04 2.04 2.5 5.17.54 7.6C18.5 16.65 12 21 12 21Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M12 7v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M12 10.2c1.7 0 2.8-1.2 3.1-2.9-1.8-.1-3.1.9-3.1 2.9Z" fill="currentColor"/>
+              <path d="M12 12.6c-1.9 0-3.2-1.3-3.5-3.2 2 0 3.5 1.1 3.5 3.2Z" fill="currentColor"/>
+              <circle cx="12" cy="16.2" r="1.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="home-card-title">Our Future <span class="card-heart">💜</span></span>
+          <small class="home-card-sub">Building tomorrow, together.</small>
+          <small class="home-card-sub2">Dreams, goals and everything we want to achieve.</small>
         </a>
 
         <a href="song.html" class="home-card">
@@ -164,9 +190,9 @@
         <small>Dates</small>
       </a>
 
-      <a href="games.html" class="bottom-link">
-        <span>♧</span>
-        <small>Games</small>
+            <a href="our-future.html" class="bottom-link">
+        <span>🎯</span>
+        <small>Future</small>
       </a>
 
       <a href="settings.html" class="bottom-link">
@@ -179,6 +205,7 @@
   </main>
 </div>
 <script type="module" src="js/theme.js"></script>
+  <script src="js/theme-canvas.js" defer></script>
   <script src="js/animations.js" defer></script>
 <script type="module" src="js/home.js"></script>
 

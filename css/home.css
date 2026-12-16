@@ -145,6 +145,58 @@
   color: #e7d8f4;
 }
 
+.counter-anniversary {
+  margin-top: 12px;
+  padding: 12px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,.20);
+  box-shadow: none;
+}
+.counter-anniversary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.counter-anniversary-label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #e8d8f6;
+}
+.counter-anniversary-date {
+  font-size: 9px;
+  font-weight: 700;
+  color: #efe4f8;
+  white-space: nowrap;
+}
+.counter-anniversary-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.counter-anniversary-main strong {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  line-height: 1;
+  color: #ffffff;
+}
+.counter-anniversary-main span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #eadcf5;
+}
+.counter-anniversary.is-today .counter-anniversary-main strong,
+.counter-anniversary.is-today .counter-anniversary-main span {
+  color: #fff3c9;
+}
+.counter-anniversary.is-past .counter-anniversary-label {
+  color: #e8d8f6;
+}
+
 .counter-bottom {
   display: flex;
   align-items: center;
@@ -234,6 +286,43 @@
 .icon-orange { background: #fff0dd; }
 .icon-blue { background: #e6efff; }
 .icon-lavender { background: #f0e7fb; }
+
+/* Our Future card */
+.home-card-future {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(var(--primary-rgb,139,111,176), .24);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--primary-rgb,139,111,176), .16), transparent 45%),
+    linear-gradient(180deg, var(--surface), rgba(var(--primary-rgb,139,111,176), .04));
+}
+.home-card-future::after {
+  content: "";
+  position: absolute;
+  inset: auto -30px -30px auto;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--primary-rgb,139,111,176), .18), transparent 70%);
+  pointer-events: none;
+}
+.icon-future {
+  background: linear-gradient(135deg, rgba(var(--primary-rgb,139,111,176), .18), rgba(var(--primary-rgb,139,111,176), .32));
+  color: var(--primary);
+}
+.icon-future svg { display:block; }
+.home-card-future .home-card-sub2 {
+  margin-top: 6px;
+  font-size: 8px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 100%;
+}
+.home-card-future .card-heart { font-size: 11px; }
+.home-card-future:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(var(--primary-rgb,139,111,176), .16);
+}
+
 
 .home-card > span:not(.card-icon) {
   font-size: 13px;
@@ -359,3 +448,64 @@
   font-size: 9px;
   padding: 0 4px;
 }
+
+/* header date */
+.today-date-wrap {
+  margin-top: 14px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 14px 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: 0 10px 28px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+.today-date-wrap::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -30%;
+  width: 60%;
+  height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+.today-date-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: rgba(255,255,255,.78);
+}
+.today-date {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px, 6.2vw, 34px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0,0,0,.18);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.1em;
+}
+.today-date.is-rolling {
+  opacity: .96;
+  filter: blur(.15px);
+}
+.today-date.is-pop {
+  animation: cpDatePop .55s cubic-bezier(.2,.9,.2,1);
+}
+@keyframes cpDatePop {
+  0% { transform: translateY(6px) scale(.985); opacity: .65; }
+  60% { transform: translateY(-1px) scale(1.01); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.today-date:empty { display: none; }

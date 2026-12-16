@@ -1,6 +1,4 @@
-﻿import { auth } from "./firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { THEMES, applyTheme, saveTheme, getCurrentThemeId } from "./theme.js";
+﻿import { THEMES, applyTheme, saveTheme, getCurrentThemeId } from "./theme.js";
 
 const grid = document.getElementById("themeGrid");
 const status = document.getElementById("themeStatus");
@@ -72,9 +70,20 @@ window.addEventListener("classen-theme-changed", (e) => {
   setStatus(`${THEMES[id].name} is our current theme.`);
 });
 
-onAuthStateChanged(auth, (user) => {
-  if (!user) window.location.replace("index.html");
-});
+async function initAuthGuard() {
+  try {
+    const [{ auth }, { onAuthStateChanged }] = await Promise.all([
+      import("./firebase.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
+    ]);
+    onAuthStateChanged(auth, (user) => {
+      if (!user) window.location.replace("index.html");
+    });
+  } catch (err) {
+    console.warn("Auth guard unavailable on settings:", err);
+  }
+}
+initAuthGuard();
 
 grid?.addEventListener("click", async (e) => {
   const btn = e.target.closest(".theme-option");
@@ -101,101 +110,7 @@ grid?.addEventListener("click", async (e) => {
 
 searchInput?.addEventListener("input", (e) => renderThemes(e.target.value));
 
-/* App icon selection */
-const appIconGrid = document.getElementById("appIconGrid");
-const appIconStatus = document.getElementById("appIconStatus");
-const installAppBtn = document.getElementById("installAppBtn");
-
-function markSelectedAppIcon(id) {
-  const current = (window.getCurrentAppIcon ? window.getCurrentAppIcon() : (localStorage.getItem("classenPurpleAppIcon") || "purple"));
-  const selected = id || current;
-  appIconGrid?.querySelectorAll(".app-icon-option").forEach((btn) => {
-    const on = btn.dataset.appIcon === selected;
-    btn.classList.toggle("selected", on);
-    btn.setAttribute("aria-pressed", String(on));
-  });
-  if (appIconStatus) {
-    const names = { purple: "Purple heart", mum: "Mum" };
-    appIconStatus.textContent = names[selected] || "Purple heart";
-  }
-}
-
-function setInstallBtnState() {
-  if (!installAppBtn) return;
-  const installed = typeof window.cpIsAppInstalled === "function" && window.cpIsAppInstalled();
-  if (installed) {
-    installAppBtn.textContent = "App installed";
-    installAppBtn.classList.add("is-installed");
-    return;
-  }
-  if (window.__cpInstallPrompt) {
-    installAppBtn.textContent = "Install app";
-    installAppBtn.classList.remove("is-installed");
-  } else {
-    installAppBtn.textContent = "Install app";
-    installAppBtn.classList.remove("is-installed");
-  }
-}
-
-markSelectedAppIcon();
-setInstallBtnState();
-window.addEventListener("classen-app-icon-changed", (e) => markSelectedAppIcon(e.detail?.id));
-window.addEventListener("classen-install-available", setInstallBtnState);
-window.addEventListener("classen-app-installed", setInstallBtnState);
-
-appIconGrid?.addEventListener("click", async (e) => {
-  const btn = e.target.closest(".app-icon-option");
-  if (!btn) return;
-  const id = btn.dataset.appIcon;
-  if (!id) return;
-  const next = window.setAppIcon ? window.setAppIcon(id) : null;
-  markSelectedAppIcon(id);
-  if (next && window.cpConfirm) {
-    await window.cpConfirm({
-      title: "App icon updated",
-      message: "The icon was updated for this browser. If Classen Purple is already installed on your home screen, remove it and install it again to see the new icon.",
-      confirmText: "OK",
-      cancelText: "Close",
-      danger: false,
-      icon: "💜"
-    });
-  } else if (next) {
-    setStatus("App icon updated. Reinstall the app to see the new home-screen icon.");
-  }
-});
-
-installAppBtn?.addEventListener("click", async () => {
-  if (installAppBtn.disabled) return;
-  installAppBtn.disabled = true;
-  try {
-    if (typeof window.cpInstallApp === "function") {
-      await window.cpInstallApp();
-    } else {
-      const ua = navigator.userAgent || "";
-      const ios = /iPhone|iPad|iPod/i.test(ua);
-      const android = /Android/i.test(ua);
-      const msg = ios
-        ? "On iPhone/iPad: open in Safari, tap Share, then \"Add to Home Screen\"."
-        : android
-          ? "On Android: open in Chrome, tap the menu (⋮), then \"Install app\" or \"Add to Home screen\"."
-          : "Open this app in Chrome or Edge over HTTPS/localhost, then use the browser install option.";
-      if (window.cpConfirm) {
-        await window.cpConfirm({ title: "Install Classen Purple", message: msg, confirmText: "OK", cancelText: "Close", danger: false, icon: "📲" });
-      } else {
-        alert(msg);
-      }
-    }
-  } catch (err) {
-    console.warn("Install action failed:", err);
-    const msg = "Could not open the install prompt. Use your browser menu to install Classen Purple.";
-    if (window.cpConfirm) await window.cpConfirm({ title: "Install Classen Purple", message: msg, confirmText: "OK", cancelText: "Close", danger: false, icon: "📲" });
-    else alert(msg);
-  } finally {
-    installAppBtn.disabled = false;
-    setInstallBtnState();
-  }
-});
-
+/* App icon selection is handled by js/settings-icon.js */
 const logoutBtn = document.getElementById("logoutBtn");
 logoutBtn?.addEventListener("click", async () => {
   if (logoutBtn.disabled) return;
@@ -214,6 +129,10 @@ logoutBtn?.addEventListener("click", async () => {
   logoutBtn.innerHTML = '<span class="settings-logout-icon">↪</span><span>Logging out...</span>';
 
   try {
+    const [{ auth }, { signOut }] = await Promise.all([
+      import("./firebase.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
+    ]);
     await signOut(auth);
   } catch (error) {
     console.error("Logout failed:", error);

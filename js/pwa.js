@@ -27,6 +27,9 @@ window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   window.__cpInstallPrompt = e;
   window.dispatchEvent(new CustomEvent("classen-install-available"));
+  // Visible fallback so the button never feels dead on unsupported/timing cases.
+  const btn = document.getElementById("installAppBtn");
+  if (btn && !btn.classList.contains("is-installed")) btn.textContent = "Install app";
 });
 
 window.addEventListener("appinstalled", () => {
